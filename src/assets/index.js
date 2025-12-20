@@ -1,12 +1,22 @@
 // import logo from "./Logo/stichers.png";
-import logo from "./logo/masma.png";
+import logo from "./logo/masmaexpo.png";
+import masmaaug from "./logo/masmainaug.jpg";
 import livehood from "./HeroSection/livehood2.jpeg";
 import first from "./HeroSection/first.jpeg";
 import second from "./HeroSection/second.jpeg";
 import abouthome1 from "./abouthome1.jpeg";
 import abouthome2 from "./abouthome2.jpeg";
 import abouthome3 from "./abouthome3.jpeg";
-export { logo, livehood, first, second, abouthome1, abouthome2, abouthome3 };
+export {
+  logo,
+  masmaaug,
+  livehood,
+  first,
+  second,
+  abouthome1,
+  abouthome2,
+  abouthome3,
+};
 
 //import swati from "./Logo/swati.png";
 import productShirt from "./HeroSection/ProductShirts.png";

@@ -6,23 +6,24 @@ const Exhibitors = () => {
   const categories = [
     {
       icon: <FaIndustry />,
-      title: "Solar Panel Manufacturers",
-      companies: "SunPower, First Solar, Jinko Solar, Trina Solar",
+      title: "Raw Material Suppliers",
+      companies: "Wafer, Ingot, Glass, Backsheet & Junction Box Manufacturers",
     },
     {
       icon: <FaTools />,
-      title: "Inverter & Balance of System",
-      companies: "SMA, Fronius, Huawei, Sungrow",
+      title: "Manufacturing Equipment",
+      companies: "Cell Lines, Stringers, Layup, Lamination & Testing Machines",
     },
     {
       icon: <FaLightbulb />,
-      title: "EPC & Project Developers",
-      companies: "Sterling & Wilson, Tata Power, Adani Solar",
+      title: "Balance of System",
+      companies:
+        "Inverters, Trackers, Mounting Structures, Cables & Connectors",
     },
     {
       icon: <FaShieldAlt />,
-      title: "Quality & Testing Agencies",
-      companies: "UL, TÜV, DNV, Bureau of Indian Standards",
+      title: "Quality & Testing",
+      companies: "EL, Flash Testers, IV Testers, Damp Heat & PID Chambers",
     },
   ];
 
@@ -37,11 +38,11 @@ const Exhibitors = () => {
           className="text-center mb-12"
         >
           <h2 className="text-4xl md:text-5xl font-bold text-[#005aa8] mb-4">
-            Featured Exhibitors
+            Who will Exhibit
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Join leading companies showcasing the latest in solar technology and
-            innovation
+            Exhibition will bring together the entire solar manufacturing value
+            chain
           </p>
         </motion.div>
 
@@ -74,11 +75,10 @@ const Exhibitors = () => {
           className="bg-gradient-to-r from-[#005aa8] to-[#ed6605] p-8 rounded-2xl text-center"
         >
           <h3 className="text-2xl font-bold text-white mb-4">
-            Ready to Showcase Your Products?
+            Exhibition Enquiries
           </h3>
           <p className="text-white/90 mb-6">
-            Secure your booth space today and connect with thousands of
-            potential customers
+            Secure your booth space and meet 5,000+ quality B2B visitors
           </p>
           <button
             onClick={() => window.openRegistrationForm?.()}

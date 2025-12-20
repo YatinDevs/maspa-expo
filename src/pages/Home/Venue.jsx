@@ -4,31 +4,57 @@ import {
   FaMapMarkerAlt,
   FaTrain,
   FaCar,
+  FaBus,
   FaHotel,
   FaWifi,
+  FaParking,
+  FaPhone,
 } from "react-icons/fa";
 
 const Venue = () => {
   const facilities = [
     {
+      icon: <FaParking />,
+      title: "Ample Parking",
+      description: "Large designated parking area",
+    },
+    {
       icon: <FaWifi />,
-      title: "High-speed WiFi",
-      description: "Free internet access throughout",
+      title: "Free WiFi",
+      description: "High-speed internet access",
     },
     {
       icon: <FaHotel />,
       title: "Accommodation",
-      description: "Partner hotels nearby",
+      description: "Hotels & lodges nearby",
     },
     {
       icon: <FaCar />,
-      title: "Parking",
-      description: "Ample parking space available",
+      title: "Easy Access",
+      description: "Main road connectivity",
+    },
+  ];
+
+  const transportOptions = [
+    {
+      icon: <FaBus />,
+      title: "By Bus",
+      description: "Shivaji Nagar Bus Stand (1 km) - PMPML buses available",
     },
     {
       icon: <FaTrain />,
-      title: "Transport",
-      description: "Connected by metro and buses",
+      title: "By Train",
+      description: "Pune Railway Station (4 km) - Auto/Taxi available",
+    },
+    {
+      icon: <FaCar />,
+      title: "By Car",
+      description: "Well-connected via Pune-Satara Road & Shivaji Nagar area",
+    },
+    {
+      icon: <FaMapMarkerAlt />,
+      title: "Landmarks",
+      description: "Near Agricultural College, Opposite Race Course",
     },
   ];
 
@@ -53,13 +79,32 @@ const Venue = () => {
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-gray-800 mb-2">
-                    Bombay Exhibition Centre
+                    New Agriculture College Ground
                   </h3>
                   <p className="text-gray-600">
-                    Nesco Complex, Off Western Express Highway,
+                    Shivaji Nagar, Pune 05.
                     <br />
-                    Goregaon East, Mumbai, Maharashtra 400063
+                    Maharashtra, India
                   </p>
+                  <div className="mt-4 p-4 bg-blue-50 rounded-lg">
+                    <h4 className="font-bold text-[#005aa8] mb-2">
+                      Event Timing:
+                    </h4>
+                    <div className="space-y-1">
+                      <p className="text-gray-700">
+                        <span className="font-semibold">Dates:</span> 13-15
+                        February 2026
+                      </p>
+                      <p className="text-gray-700">
+                        <span className="font-semibold">Time:</span> 10:00 AM to
+                        06:00 PM
+                      </p>
+                      <p className="text-gray-700">
+                        <span className="font-semibold">Entry:</span> Open to
+                        all industry professionals
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -86,21 +131,26 @@ const Venue = () => {
             </div>
 
             <div className="bg-yellow-50 p-6 rounded-xl border border-yellow-100">
-              <h4 className="font-bold text-gray-800 mb-3">How to Reach</h4>
-              <ul className="space-y-2">
-                <li className="flex items-center">
-                  <div className="w-2 h-2 bg-[#ed6605] rounded-full mr-3"></div>
-                  <span>Nearest Metro: Goregaon East (300m)</span>
-                </li>
-                <li className="flex items-center">
-                  <div className="w-2 h-2 bg-[#ed6605] rounded-full mr-3"></div>
-                  <span>Nearest Railway: Goregaon Station (2km)</span>
-                </li>
-                <li className="flex items-center">
-                  <div className="w-2 h-2 bg-[#ed6605] rounded-full mr-3"></div>
-                  <span>Distance from Airport: 10km (30 mins)</span>
-                </li>
-              </ul>
+              <h4 className="font-bold text-gray-800 mb-4 text-xl">
+                Transportation Guide
+              </h4>
+              <div className="space-y-4">
+                {transportOptions.map((transport, index) => (
+                  <div key={index} className="flex items-start gap-3">
+                    <div className="text-lg text-[#ed6605] mt-1">
+                      {transport.icon}
+                    </div>
+                    <div>
+                      <h5 className="font-semibold text-gray-800">
+                        {transport.title}
+                      </h5>
+                      <p className="text-gray-600 text-sm">
+                        {transport.description}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </motion.div>
 
@@ -111,39 +161,61 @@ const Venue = () => {
             transition={{ duration: 0.6 }}
             className="relative"
           >
-            <div className="bg-gray-800 rounded-2xl overflow-hidden shadow-2xl">
-              {/* Replace with actual venue image */}
-              <div className="h-64 bg-gradient-to-br from-[#005aa8] to-[#ed6605] flex items-center justify-center">
-                <FaMapMarkerAlt className="text-white text-6xl opacity-50" />
-              </div>
-              <div className="p-6">
-                <h3 className="text-2xl font-bold text-white mb-4">
-                  Venue Map
-                </h3>
-                <div className="bg-white/10 p-4 rounded-lg">
-                  <div className="grid grid-cols-3 gap-4 mb-4">
-                    {[
-                      "Hall A",
-                      "Hall B",
-                      "Hall C",
-                      "Registration",
-                      "Food Court",
-                      "Parking",
-                    ].map((area) => (
-                      <div
-                        key={area}
-                        className="bg-white/20 p-2 rounded text-center text-white text-sm"
-                      >
-                        {area}
-                      </div>
-                    ))}
-                  </div>
-                  <button className="w-full bg-white text-[#005aa8] font-bold py-3 rounded-lg hover:bg-gray-100 transition-colors">
-                    Download Floor Plan
-                  </button>
-                </div>
+            {/* Google Maps Embed */}
+            <div className="rounded-2xl overflow-hidden shadow-2xl mb-8">
+              <div className="h-96 bg-gray-100 flex items-center justify-center">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d60509.6204962358!2d73.90175698884255!3d18.5807423698537!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c0823d6a5c15%3A0xae72a627fbc5a8c6!2sNew%20Agriculture%20College%20Building%2C%20AGRICULTURE%20COLLEGE%2C%20Narveer%20Tanaji%20Wadi%2C%20Shivajinagar%2C%20Pune%2C%20Maharashtra%20411005!5e0!3m2!1sen!2sin!4v1766199682763!5m2!1sen!2sin"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title="MASMA Expo Venue Location - New Agriculture College Ground, Pune"
+                ></iframe>
               </div>
             </div>
+
+            <div className="bg-white p-6 rounded-2xl shadow-lg border border-blue-100">
+              <h3 className="text-2xl font-bold text-[#005aa8] mb-4">
+                Key Advantages
+              </h3>
+              <div className="space-y-3 mb-6">
+                {[
+                  "Central Pune location with excellent connectivity",
+                  "Spacious open ground for large exhibitions",
+                  "Proven venue for previous MASMA exhibitions",
+                  "Easy access from all parts of Pune city",
+                  "Adequate infrastructure for exhibitions",
+                  "Parking for 1000+ vehicles",
+                ].map((advantage, index) => (
+                  <div key={index} className="flex items-start">
+                    <div className="w-2 h-2 bg-[#ed6605] rounded-full mr-3 mt-2"></div>
+                    <span className="text-gray-700">{advantage}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="bg-blue-50 p-4 rounded-lg border border-blue-100">
+                <div className="flex items-center gap-3 mb-3">
+                  <FaPhone className="text-[#ed6605]" />
+                  <h4 className="font-bold text-gray-800">Venue Contact</h4>
+                </div>
+                <p className="text-sm text-gray-600 mb-2">
+                  For venue-related queries or special arrangements:
+                </p>
+                <p className="font-medium text-gray-800">
+                  MASMA Office: +91 899 931 6256
+                </p>
+                <button className="mt-4 w-full bg-[#005aa8] text-white font-bold py-3 rounded-lg hover:bg-[#004a8f] transition-colors">
+                  Download Exhibition Map
+                </button>
+              </div>
+            </div>
+
+            <div className="absolute -bottom-6 -left-6 w-64 h-64 bg-yellow-100 rounded-2xl -z-10"></div>
+            <div className="absolute -top-6 -right-6 w-48 h-48 bg-blue-100 rounded-2xl -z-10"></div>
           </motion.div>
         </div>
       </div>

@@ -6,23 +6,23 @@ const Visitors = () => {
   const visitorTypes = [
     {
       icon: <FaUserTie />,
-      title: "Industry Professionals",
-      description: "CEOs, Directors, Managers from solar companies",
+      title: "Solar Manufacturing Professionals",
+      description: "Plant Heads, Procurement, Engineers, R&D",
     },
     {
       icon: <FaUniversity />,
-      title: "Government Officials",
-      description: "Policy makers, Energy department officials",
+      title: "Government & PSU Officials",
+      description: "MNRE, SECI, State Nodal Agencies, DISCOMs",
     },
     {
       icon: <FaBuilding />,
-      title: "Corporate Buyers",
-      description: "CSR heads, Sustainability managers from corporates",
+      title: "Investors & Financiers",
+      description: "Banks, NBFCs, PE/VC Funds, Project Financiers",
     },
     {
       icon: <FaGlobe />,
-      title: "International Delegates",
-      description: "Foreign investors, Trade commissioners",
+      title: "International Delegations",
+      description: "Trade Bodies, Embassies, Foreign Manufacturers",
     },
   ];
 
@@ -40,7 +40,7 @@ const Visitors = () => {
             Who Should Visit?
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Join thousands of professionals exploring solar innovations
+            Exhibition for entire solar manufacturing value chain professionals
           </p>
         </motion.div>
 
@@ -73,9 +73,9 @@ const Visitors = () => {
             <div>
               <ul className="space-y-4">
                 {[
-                  "Live product demonstrations",
-                  "Technology showcases",
-                  "Innovation zones",
+                  "Live machinery demonstrations",
+                  "Raw material innovations",
+                  "Make in India Pavilion",
                   "Interactive workshops",
                 ].map((item, index) => (
                   <li key={index} className="flex items-center">
@@ -88,10 +88,10 @@ const Visitors = () => {
             <div>
               <ul className="space-y-4">
                 {[
-                  "Expert-led seminars",
-                  "Networking sessions",
+                  "Technology masterclasses",
+                  "Factory tour simulations",
                   "B2B meetings",
-                  "Startup pavilion",
+                  "Startup showcase",
                 ].map((item, index) => (
                   <li key={index} className="flex items-center">
                     <div className="w-2 h-2 bg-[#ed6605] rounded-full mr-3"></div>

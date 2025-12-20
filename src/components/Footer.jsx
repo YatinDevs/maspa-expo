@@ -1,305 +1,195 @@
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  Facebook,
-  Twitter,
-  Linkedin,
-  Instagram,
-  Mail,
-  Phone,
-  MapPin,
-  Calendar,
-  Users,
-  Building,
-} from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
-// Light color palette
-const colors = {
-  primary: "#1a6b54",
-  primaryLight: "#e8f5f1",
-  secondary: "#2d9cdb",
-  secondaryLight: "#ebf5fc",
-  accent: "#27ae60",
-  lightBg: "#f8fcfb",
-  white: "#ffffff",
-  textDark: "#1a3c2e",
-  textGray: "#666666",
-  borderLight: "#e0e0e0",
-};
+import {
+  FaFacebook,
+  FaTwitter,
+  FaLinkedin,
+  FaInstagram,
+  FaPhone,
+  FaEnvelope,
+  FaMapMarkerAlt,
+  FaCalendarAlt,
+} from "react-icons/fa";
+import { logo } from "../assets";
 
 const Footer = () => {
-  const expoLinks = [
-    { label: "About Expo", path: "/" },
-    { label: "For Exhibitors", path: "/exhibitors" },
-    { label: "For Visitors", path: "/visitors" },
-    { label: "Event Schedule", path: "/schedule" },
-    { label: "Venue Details", path: "/venue" },
-    { label: "Solar Guide", path: "/solar-guide" },
-  ];
+  const currentYear = new Date().getFullYear();
+  const scrollToSection = (sectionId) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      const offset = 80;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - offset;
 
-  const quickActions = [
-    {
-      label: "Register as Visitor",
-      path: "/register-visitor",
-      icon: <Users size={14} />,
-    },
-    {
-      label: "Book Exhibition Stall",
-      path: "/register-exhibitor",
-      icon: <Building size={14} />,
-    },
-    {
-      label: "Sponsorship Inquiry",
-      path: "/sponsorship",
-      icon: <Building size={14} />,
-    },
-    {
-      label: "Download Brochure",
-      path: "/brochure",
-      icon: <Calendar size={14} />,
-    },
-  ];
-
-  const socialLinks = [
-    { icon: <Facebook size={18} />, label: "Facebook", url: "#" },
-    { icon: <Twitter size={18} />, label: "Twitter", url: "#" },
-    { icon: <Linkedin size={18} />, label: "LinkedIn", url: "#" },
-    { icon: <Instagram size={18} />, label: "Instagram", url: "#" },
-  ];
-
-  const productCategories = [
-    "PV Modules",
-    "Inverters",
-    "Battery Systems",
-    "Solar Water Heaters",
-    "EV Charging",
-    "Green Hydrogen",
-    "Wind Energy",
-    "Bio-Mass",
-  ];
-
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth",
+      });
+    }
+  };
   return (
-    <footer
-      className="bg-white pt-12 pb-8 px-4 border-t"
-      style={{ borderColor: colors.borderLight }}
-    >
-      <div className="max-w-7xl mx-auto">
+    <footer className="bg-white border-t border-gray-200 pt-8 pb-6">
+      <div className="container mx-auto px-4 max-w-6xl">
         {/* Main Footer Content */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
-          {/* Brand Info */}
-          <div>
-            <div className="mb-4">
-              <div className="flex flex-col">
-                <div
-                  className="text-2xl font-bold mb-1"
-                  style={{ color: colors.primary }}
-                >
-                  MASMA
-                </div>
-                <div className="text-sm text-gray-500 mb-3">
-                  Renewable Energy Expo 2026
-                </div>
-              </div>
-              <p className="text-sm text-gray-600 mb-4">
-                Powering Maharashtra's solar future since 2002. A non-profit
-                trust dedicated to uplifting the renewable energy ecosystem.
-              </p>
-            </div>
-            <div className="flex gap-3">
-              {socialLinks.map(({ icon, label, url }, index) => (
-                <a
-                  key={index}
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-lg text-gray-600 hover:text-white transition-colors hover:shadow-sm"
-                  style={{
-                    backgroundColor: colors.lightBg,
-                    hoverBackgroundColor: colors.primary,
-                  }}
-                  aria-label={label}
-                >
-                  {icon}
-                </a>
-              ))}
-            </div>
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+          {/* Logo & Description */}
+          <div className="md:col-span-1">
+            <motion.div
+              className="flex items-center space-x-2 cursor-pointer"
+              whileHover={{ scale: 1.05 }}
+              onClick={() => scrollToSection("home")}
+            >
+              <img
+                src={logo}
+                alt="MASMA Expo Logo"
+                className="h-18 w-full object-contain"
+              />
+            </motion.div>
+            <p className="text-sm text-gray-600 mb-4">
+              Powering Maharashtra's solar future since 2002. A non-profit trust
+              dedicated to uplifting the renewable energy ecosystem.
+            </p>
           </div>
 
-          {/* Expo Links */}
+          {/* Quick Links */}
           <div>
-            <h3
-              className="text-lg font-semibold mb-4"
-              style={{ color: colors.textDark }}
-            >
-              Expo Information
-            </h3>
+            <h3 className="font-bold text-gray-800 mb-4">Quick Links</h3>
             <ul className="space-y-2">
-              {expoLinks.map((link, index) => (
+              {[
+                { label: "Home", path: "/" },
+                { label: "About MASMA", path: "/about" },
+                { label: "Exhibitors", path: "/exhibitors" },
+                { label: "Visitors", path: "/visitors" },
+                { label: "Schedule", path: "/schedule" },
+              ].map((item, index) => (
                 <li key={index}>
                   <Link
-                    to={link.path}
-                    className="text-sm text-gray-600 hover:text-green-600 transition-colors flex items-center"
+                    to={item.path}
+                    className="text-sm text-gray-600 hover:text-[#ed6605] transition-colors"
                   >
-                    <span className="mr-2" style={{ color: colors.accent }}>
-                      •
-                    </span>
-                    {link.label}
+                    {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Quick Actions */}
+          {/* Important Links */}
           <div>
-            <h3
-              className="text-lg font-semibold mb-4"
-              style={{ color: colors.textDark }}
-            >
-              Quick Actions
-            </h3>
-            <ul className="space-y-3">
-              {quickActions.map((action, index) => (
+            <h3 className="font-bold text-gray-800 mb-4">Important Links</h3>
+            <ul className="space-y-2">
+              {[
+                {
+                  label: "Register as Visitor",
+                  path: "https://masmaexpo.vercel.app/visitors",
+                },
+                {
+                  label: "Book Exhibition Stall",
+                  path: "https://masmaexhibits.vercel.app/register",
+                },
+                { label: "Sponsorship", path: "/sponsorship" },
+                { label: "Venue Info", path: "/venue" },
+                { label: "Contact Us", path: "/contact" },
+              ].map((item, index) => (
                 <li key={index}>
                   <Link
-                    to={action.path}
-                    className={`text-sm font-medium py-2 px-3 rounded-lg flex items-center gap-2 transition-all ${
-                      index === 0 || index === 1
-                        ? "hover:shadow-sm"
-                        : "hover:text-green-600"
-                    }`}
-                    style={{
-                      backgroundColor:
-                        index === 0
-                          ? colors.secondaryLight
-                          : index === 1
-                          ? colors.primaryLight
-                          : "transparent",
-                      color:
-                        index === 0
-                          ? colors.secondary
-                          : index === 1
-                          ? colors.primary
-                          : colors.textGray,
-                      border:
-                        index < 2
-                          ? `1px solid ${
-                              index === 0 ? colors.secondary : colors.primary
-                            }`
-                          : "none",
-                    }}
+                    to={item.path}
+                    className={`text-sm ${
+                      index < 2
+                        ? "font-medium text-[#005aa8] hover:text-[#ed6605]"
+                        : "text-gray-600 hover:text-[#ed6605]"
+                    } transition-colors`}
                   >
-                    {action.icon}
-                    {action.label}
+                    {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Contact Information */}
+          {/* Contact Info */}
           <div>
-            <h3
-              className="text-lg font-semibold mb-4"
-              style={{ color: colors.textDark }}
-            >
-              Contact Details
-            </h3>
-            <ul className="space-y-4 text-sm text-gray-600">
+            <h3 className="font-bold text-gray-800 mb-4">Contact Info</h3>
+            <ul className="space-y-3 text-sm text-gray-600">
               <li className="flex items-start gap-3">
-                <MapPin
-                  size={16}
-                  className="mt-0.5 flex-shrink-0"
-                  style={{ color: colors.primary }}
-                />
+                <FaMapMarkerAlt className="text-[#ed6605] mt-0.5 flex-shrink-0" />
                 <span>
-                  D-93, 4th Floor, K K Market, Near Shankar Maharaj Math,
+                  D-93, 4th Floor, K K Market,
                   <br />
-                  Pune-Satara Road, Dhankawadi, Pune-43
+                  Pune-Satara Road, Dhankawadi,
+                  <br />
+                  Pune-411043
                 </span>
               </li>
               <li className="flex items-center gap-3">
-                <Mail size={16} style={{ color: colors.primary }} />
-                <a
-                  href="mailto:info@masma.in"
-                  className="hover:text-green-600 transition-colors"
-                >
+                <FaPhone className="text-[#ed6605]" />
+                <a href="tel:+918999316256" className="hover:text-[#005aa8]">
+                  +91 899 931 6256
+                </a>
+              </li>
+              <li className="flex items-center gap-3">
+                <FaEnvelope className="text-[#ed6605]" />
+                <a href="mailto:info@masma.in" className="hover:text-[#005aa8]">
                   info@masma.in
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <Phone size={16} style={{ color: colors.primary }} />
-                <div className="space-y-1">
-                  <a
-                    href="tel:+918999316256"
-                    className="hover:text-green-600 transition-colors block"
-                  >
-                    +91 899 931 6256
-                  </a>
-                  <a
-                    href="tel:+919309167947"
-                    className="hover:text-green-600 transition-colors block"
-                  >
-                    +91 930 916 7947
-                  </a>
-                </div>
-              </li>
-              <li className="flex items-center gap-3">
-                <Calendar size={16} style={{ color: colors.primary }} />
-                <span>13-15 FEB 2026 | 10AM-6PM</span>
+                <FaCalendarAlt className="text-[#ed6605]" />
+                <span>13-15 FEB 2026</span>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Product Categories */}
-        <div className="mb-8">
-          <h4
-            className="text-sm font-semibold mb-4 text-center"
-            style={{ color: colors.textDark }}
-          >
-            Exhibition Categories
-          </h4>
-          <div className="flex flex-wrap justify-center gap-2">
-            {productCategories.map((category, index) => (
-              <span
-                key={index}
-                className="px-3 py-1 text-xs rounded-full border"
-                style={{
-                  color: colors.textGray,
-                  borderColor: colors.borderLight,
-                  backgroundColor: colors.lightBg,
-                }}
-              >
-                {category}
-              </span>
-            ))}
+        {/* Divider */}
+        <div className="border-t border-gray-200 pt-6">
+          {/* Social Links */}
+          <div className="flex justify-center mb-6">
+            <div className="flex gap-4">
+              {[
+                { icon: <FaFacebook />, label: "Facebook", url: "#" },
+                { icon: <FaTwitter />, label: "Twitter", url: "#" },
+                { icon: <FaLinkedin />, label: "LinkedIn", url: "#" },
+                { icon: <FaInstagram />, label: "Instagram", url: "#" },
+              ].map((social, index) => (
+                <a
+                  key={index}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-[#005aa8] hover:text-white transition-colors"
+                  aria-label={social.label}
+                >
+                  {social.icon}
+                </a>
+              ))}
+            </div>
           </div>
-        </div>
 
-        {/* Footer Bottom */}
-        <div
-          className="pt-6 border-t text-center"
-          style={{ borderColor: colors.borderLight }}
-        >
-          <p className="text-sm text-gray-500">
-            © {new Date().getFullYear()}{" "}
-            <span className="font-medium" style={{ color: colors.primary }}>
-              Maharashtra Solar Manufacturers Association (MASMA)
-            </span>
-            . All Rights Reserved.
-          </p>
-          <div className="mt-2 text-xs text-gray-400">
-            <Link to="/privacy-policy" className="hover:text-green-600 mx-2">
-              Privacy Policy
-            </Link>
-            <span className="mx-2">•</span>
-            <Link to="/terms" className="hover:text-green-600 mx-2">
-              Terms of Service
-            </Link>
-            <span className="mx-2">•</span>
-            <span>A 25-year-old non-profit Trust</span>
+          {/* Copyright */}
+          <div className="text-center">
+            <p className="text-sm text-gray-500">
+              © {currentYear}{" "}
+              <span className="font-medium text-[#005aa8]">
+                Maharashtra Solar Manufacturers Association (MASMA)
+              </span>
+              . All Rights Reserved.
+            </p>
+            <p className="text-xs text-gray-400 mt-1">
+              A 25-year-old non-profit Trust | Promoting renewable energy in
+              Maharashtra since 2002
+            </p>
+            <div className="mt-2 text-xs text-gray-400">
+              <Link to="/privacy" className="hover:text-[#005aa8] mx-2">
+                Privacy Policy
+              </Link>
+              <span className="mx-2">•</span>
+              <Link to="/terms" className="hover:text-[#005aa8] mx-2">
+                Terms of Service
+              </Link>
+            </div>
           </div>
         </div>
       </div>

@@ -1,13 +1,18 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { FaSolarPanel, FaUsers, FaBuilding, FaChartLine } from "react-icons/fa";
+import {
+  FaSolarPanel,
+  FaUsers,
+  FaBuilding,
+  FaCalendarAlt,
+} from "react-icons/fa";
 
 const AboutExpo = () => {
   const stats = [
-    { icon: <FaSolarPanel />, value: "200+", label: "Exhibitors" },
-    { icon: <FaUsers />, value: "10,000+", label: "Visitors" },
-    { icon: <FaBuilding />, value: "50+", label: "Countries" },
-    { icon: <FaChartLine />, value: "$500M+", label: "Business Generated" },
+    { icon: <FaCalendarAlt />, value: "2002", label: "Serving Since" },
+    { icon: <FaUsers />, value: "7th", label: "Edition" },
+    { icon: <FaBuilding />, value: "25+", label: "Years Trust" },
+    { icon: <FaSolarPanel />, value: "Multi-Sector", label: "Exhibition" },
   ];
 
   return (
@@ -20,19 +25,65 @@ const AboutExpo = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-4xl md:text-5xl font-bold text-[#005aa8] mb-6">
-              About MASMA Expo
+            <h2 className="text-xl  md:text-2xl font-bold text-[#005aa8] mb-6">
+              MASMA: POWERING MAHARASHTRA'S SOLAR FUTURE SINCE 2002
             </h2>
-            <p className="text-lg text-gray-700 mb-6">
-              MASMA Expo is India's largest and most influential solar energy
-              exhibition, bringing together industry leaders, innovators, and
-              stakeholders from across the globe.
+            <p className="text-lg text-justify text-gray-700 mb-6">
+              For over two decades, MASMA has been bringing together
+              Maharashtra's solar manufacturers, installers, and service
+              providers to strengthen the state's renewable energy ecosystem
+              through collaboration.
             </p>
-            <p className="text-lg text-gray-700 mb-8">
-              Our mission is to accelerate the adoption of solar energy by
-              creating a platform for knowledge exchange, business networking,
-              and showcasing cutting-edge technologies.
+            <p className="text-lg text-justify text-gray-700 mb-8">
+              In this vision, the upcoming MASMA Exhibition will unite key
+              stakeholders on one platform to showcase new technologies, build
+              partnerships, and accelerate the future of solar energy in
+              Maharashtra.
             </p>
+
+            <div className="mb-8 text-justify">
+              <h3 className="text-2xl font-bold text-[#005aa8] mb-4">
+                Our Role in the Industry:
+              </h3>
+              <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 text-gray-700">
+                <li className="flex items-start">
+                  <div className="w-2 h-2 bg-[#ed6605] rounded-full mr-3 mt-2"></div>
+                  Promoting renewable-energy adoption through awareness and
+                  education
+                </li>
+                <li className="flex items-start">
+                  <div className="w-2 h-2 bg-[#ed6605] rounded-full mr-3 mt-2"></div>
+                  Connecting manufacturers, installers, policymakers, and
+                  consumers
+                </li>
+                <li className="flex items-start">
+                  <div className="w-2 h-2 bg-[#ed6605] rounded-full mr-3 mt-2"></div>
+                  Simplifying government schemes and policy understanding
+                </li>
+                <li className="flex items-start">
+                  <div className="w-2 h-2 bg-[#ed6605] rounded-full mr-3 mt-2"></div>
+                  Run by a 25-year-old non-profit Trust, mission-focused
+                </li>
+                <li className="flex items-start">
+                  <div className="w-2 h-2 bg-[#ed6605] rounded-full mr-3 mt-2"></div>
+                  Supporting both large companies and small manufacturers
+                  equally
+                </li>
+                <li className="flex items-start">
+                  <div className="w-2 h-2 bg-[#ed6605] rounded-full mr-3 mt-2"></div>
+                  Offering training sessions and technical workshops
+                </li>
+                <li className="flex items-start">
+                  <div className="w-2 h-2 bg-[#ed6605] rounded-full mr-3 mt-2"></div>
+                  Encouraging ethical practices and promoting Indian
+                  manufacturers
+                </li>
+                <li className="flex items-start">
+                  <div className="w-2 h-2 bg-[#ed6605] rounded-full mr-3 mt-2"></div>
+                  Uplifting the renewable-energy ecosystem
+                </li>
+              </ul>
+            </div>
 
             <div className="grid grid-cols-2 gap-6">
               {stats.map((stat, index) => (
@@ -65,23 +116,80 @@ const AboutExpo = () => {
           >
             <div className="bg-gradient-to-br from-[#005aa8] to-[#ed6605] p-8 rounded-2xl shadow-2xl">
               <h3 className="text-2xl font-bold text-white mb-4">
-                Why Exhibit?
+                MASMA RENEWABLE ENERGY EXPO 2026
               </h3>
-              <ul className="space-y-4">
-                {[
-                  "Showcase products to key decision-makers",
-                  "Network with industry leaders",
-                  "Generate qualified leads",
-                  "Launch new products",
-                  "Gain market insights",
-                  "Build brand awareness",
-                ].map((item, index) => (
-                  <li key={index} className="flex items-center text-white">
-                    <div className="w-2 h-2 bg-yellow-400 rounded-full mr-3"></div>
-                    {item}
-                  </li>
-                ))}
-              </ul>
+              <div className="mb-6">
+                <div className="text-4xl font-bold text-yellow-300 mb-2">
+                  13-15 FEBRUARY 2026
+                </div>
+                <div className="text-lg text-white">10:00 AM to 06:00 PM</div>
+                <div className="text-lg text-white mt-2">
+                  New Agriculture College Ground, Shivaji Nagar, Pune 05.
+                </div>
+              </div>
+
+              <div className="mb-6">
+                <h4 className="text-xl font-bold text-white mb-3">
+                  Exhibition Categories:
+                </h4>
+                <div className="grid grid-cols-2 gap-2 text-sm">
+                  {[
+                    "PV Modules",
+                    "Inverters",
+                    "Water Heater",
+                    "Structure",
+                    "Cookers",
+                    "BOS",
+                    "PV-EPC",
+                    "Electrical Vehicle",
+                    "Li-ion Battery",
+                    "Earthing Material",
+                    "Switchgear",
+                    "Automation",
+                    "Electrical Accessories",
+                    "Green Hydrogen",
+                    "Battery Storage",
+                    "Bio-Mass",
+                    "Fuel Cells",
+                    "Geothermal",
+                    "Wind Energy",
+                    "Safety Equipment",
+                    "Finance & Consultancy",
+                    "Government Agency",
+                  ].map((item, index) => (
+                    <div key={index} className="flex items-center text-white">
+                      <div className="w-1.5 h-1.5 bg-yellow-400 rounded-full mr-2"></div>
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-8 bg-white p-6 rounded-2xl shadow-lg border border-blue-100">
+              <h4 className="text-xl font-bold text-[#005aa8] mb-4">
+                Contact Information
+              </h4>
+              <div className="space-y-3 text-gray-700">
+                <p>
+                  <span className="font-semibold">HO:</span> D-93, 4th Floor, K
+                  K Market,
+                  <br />
+                  Near Shankar Maharaj Math, Pune-Satara Road,
+                  <br />
+                  Dhankawadi, Pune-43
+                </p>
+                <p>
+                  <span className="font-semibold">Phone:</span> +91 899 931 6256
+                  / +91 930 916 7947 / +91 982 256 1464
+                </p>
+                <p>
+                  <span className="font-semibold">Email:</span> info@masma.in
+                </p>
+                <p>
+                  <span className="font-semibold">Website:</span> www.masma.in
+                </p>
+              </div>
             </div>
 
             <div className="absolute -bottom-6 -left-6 w-64 h-64 bg-yellow-100 rounded-2xl -z-10"></div>

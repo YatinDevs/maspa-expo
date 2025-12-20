@@ -13,10 +13,10 @@ function Home() {
     <div>
       <HeroSection />
       <AboutExpo />
+      <Venue />
       <Exhibitors />
       <Visitors />
-      <Schedule />
-      <Venue />
+      {/* <Schedule /> */}
       <SolarGuide />
       <Contact />
     </div>
